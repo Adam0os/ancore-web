@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Úkoly – ANCORE</title>
+  <link rel="stylesheet" href="../styl.css">
+  <link rel="stylesheet" href="ukoly.css">
+</head>
+<body>
+<main>
+  <header class="bar">
+    <div>
+      <a href="../">ANCORE</a>
+      <h1>Úkoly</h1>
+    </div>
+    <div id="account" class="muted" hidden>
+      <span id="who"></span>
+      <button id="logout" class="link">Odhlásit</button>
+    </div>
+  </header>
+
+  <section id="signed-out" class="card" hidden>
+    <p>Úkoly z aplikace ANCORE – zápis, odškrtnutí a mazání z počítače. Přihlas se stejným Google účtem jako v telefonu.</p>
+    <p><button id="login" class="primary">Přihlásit se Googlem</button></p>
+    <p id="login-error" class="small" role="alert"></p>
+    <p class="muted small">Stránka nic neukládá u sebe; úkoly čte a zapisuje rovnou do tvého účtu ANCORE.</p>
+  </section>
+
+  <section id="claude" class="card claude" hidden>
+    <h2>Přístup pro Clauda</h2>
+    <p>Claude Code na tomhle počítači žádá o přístup k tvým úkolům, aby je mohl zapisovat za tebe. Dostane přihlášení k tvému účtu ANCORE uložené jen v tomhle počítači (složka <code>.ancore</code> v domovské složce); MCP server s ním čte a zapisuje jen úkoly. Přístup zrušíš smazáním té složky.</p>
+    <form id="claude-form" method="post">
+      <input type="hidden" name="state">
+      <input type="hidden" name="refreshToken">
+      <button type="submit" class="primary">Povolit Claudovi přístup k úkolům</button>
+      <button type="button" id="claude-cancel" class="link">Nepovolit</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <form id="quick" class="quick" autocomplete="off">
+      <input id="quick-text" type="text" placeholder="Nový úkol – třeba „zítra v 9 zavolat doktorovi“ nebo „20. 12. vzít záchod na Vánoce“" aria-label="Nový úkol">
+      <button class="primary" type="submit">Přidat</button>
+    </form>
+    <p id="preview" class="muted small preview">&nbsp;</p>
+    <p id="status" class="muted small" role="status"></p>
+
+    <div id="lists"></div>
+  </div>
+
+  <footer class="muted small">Termín piš rovnou do věty: dnes, zítra, v pátek, 20. 12., v 14:30. Bez termínu jde úkol do Někdy. Změny uvidíš v telefonu po otevření aplikace.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
