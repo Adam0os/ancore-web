@@ -102,8 +102,8 @@ function taskRow(task, today) {
     el("input", {
       type: "checkbox", checked: task.isCompleted, "aria-label": "Splněno",
       onchange: () => {
-        const { updated, next } = toggleTask(task, localNow());
-        save(...[updated, next].filter(Boolean));
+        const { updated, next, removed } = toggleTask(task, localNow(), tasks);
+        save(...[updated, next, removed].filter(Boolean));
       }
     }),
     body,
@@ -257,6 +257,7 @@ onAuthStateChanged(auth, (user) => {
 
 // Změny z telefonu: při návratu na kartu a jednou za minutu
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && auth.currentUser) refresh();
+  if (!document.hidden && auth.currentUser && !editing) refresh();
 });
-setInterval(() => { if (!document.hidden && auth.currentUser) refresh(); }, 60000);
+// Rozepsaná úprava se nepřekresluje – obnovení by text ve formuláři zahodilo
+setInterval(() => { if (!document.hidden && auth.currentUser && !editing) refresh(); }, 60000);

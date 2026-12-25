@@ -12,7 +12,7 @@
   <header>
     <a href="index.html">ANCORE</a>
     <h1>Zásady ochrany osobních údajů</h1>
-    <p class="muted">Platné od 22. 12. 2026 · aplikace ANCORE pro Android a iPhone</p>
+    <p class="muted">Platné od 25. 12. 2026 · aplikace ANCORE pro Android a iPhone</p>
   </header>
 
   <p>ANCORE je aplikace pro osobní rozvoj. Většina dat zůstává jen ve tvém telefonu.
@@ -34,8 +34,14 @@
     <li><strong>Čas u obrazovky</strong> (Android, jen když povolíš přístup k využití) – kolik času
       jsi strávil v jednotlivých aplikacích a kolikrát jsi odemkl telefon. Aplikace si za každý den ukládá
       souhrn (minuty po aplikacích a počet odemčení), aby historie vydržela déle než týden. Souhrn zůstává
-      <strong>jen v telefonu</strong> a v záloze do souboru, kterou si vytvoříš sám – <strong>nesynchronizuje
-      se a nikam se neodesílá</strong>. Slouží jen k přehledu a ranním oznámením.</li>
+      <strong>jen v zařízení</strong> a v záloze do souboru, kterou si vytvoříš sám, <strong>dokud sám nezapneš
+      volbu „Telefon a tablet dohromady“</strong>. Slouží jen k přehledu, dennímu limitu a ranním oznámením.</li>
+    <li><strong>Telefon a tablet dohromady</strong> (Android, výchozí stav je vypnuto, potřebuje účet) – aby šel
+      čas sečíst, posílá každé zařízení, na kterém volbu zapneš, do tvého účtu ve Firebase denní souhrn: názvy
+      aplikací, kolik času jsi v nich strávil, jejich druh a počet odemčení. K tomu název a druh zařízení, jeho
+      identifikátor odvozený z identifikátoru Androidu (z něj zařízení jinde poznat nejde), zařazení aplikací
+      a minuty denního limitu. Neposílá se, kdy jsi aplikaci otevřel, ani co jsi v ní dělal. Vypnutím volby se
+      souhrny daného zařízení z účtu smažou.</li>
     <li><strong>Večerka a spánek</strong> (Android, jen když večerku zapneš) – z Health Connect délka a fáze
       spánku (kdy jsi usnul a vstal), dále noční události večerky: potvrzení budíků, nouzová odemčení s důvodem,
       zablokované aplikace a minuty na telefonu po čase „spát“. Během večerky aplikace sleduje, která aplikace je
@@ -44,7 +50,8 @@
     <li><strong>Denní limit</strong> (Android, jen když ho zapneš) – aplikace přes den sleduje, která aplikace je
       v popředí, a ze statistik využití sčítá dnešní čas ve skupinách (videa, sítě, chaty), aby po vyčerpání
       rozpočtu, který sis nastavil, aplikaci zablokovala. Ukládá se jen nastavení a události blokace a nouzového
-      odemčení – <strong>jen v telefonu</strong>, nesynchronizují se a nikam se neodesílají.</li>
+      odemčení – <strong>jen v zařízení</strong>. Do účtu jdou jen minuty limitu, a to když zapneš volbu
+      „Telefon a tablet dohromady“.</li>
     <li><strong>Weby z počítače</strong> (jen když si nainstaluješ rozšíření Ancore pro Chrome a propojíš ho
       kódem z telefonu) – za každý den <strong>domény</strong> webů (třeba youtube.com) a kolik sekund jsi na nich
       strávil. Adresy stránek, jejich titulky, obsah ani anonymní okna se neukládají. Rozšíření souhrny posílá
@@ -59,7 +66,8 @@
 
   <h2>Co jde do cloudu (jen s účtem)</h2>
   <p>Když se přihlásíš e-mailem a heslem nebo účtem Google, synchronizují se data
-    z předchozí kapitoly <strong>kromě přístupových údajů a čísel účtů</strong>. Ty zůstávají jen v telefonu.
+    z předchozí kapitoly <strong>kromě přístupových údajů a čísel účtů</strong>. Ty zůstávají jen v telefonu, stejně jako údaje,
+    u kterých to předchozí kapitola píše. Čas u obrazovky jde do cloudu, jen když to zapneš.
     Data ukládá služba Google Firebase (Cloud Firestore, umístění <strong>eur3 – Evropská unie</strong>)
     a přístup k nim má jen tvůj účet. Firebase Authentication eviduje tvůj e-mail, heslo (v podobě,
     ze které ho nejde přečíst) nebo identitu účtu Google.</p>

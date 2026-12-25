@@ -130,6 +130,7 @@ export function parseQuickTask(text, now = localNow()) {
   const today = now.date;
   let rest = text.trim();
   let date = null;
+  let weekdayIsToday = false;
   let time = null;
   let m;
 
@@ -169,6 +170,7 @@ export function parseQuickTask(text, now = localNow()) {
       if (current + ahead <= 7) ahead += 7;
     }
     date = plusDays(today, ahead);
+    weekdayIsToday = ahead === 0;
     rest = removeMatch(rest, m);
   }
 
@@ -191,6 +193,8 @@ export function parseQuickTask(text, now = localNow()) {
   let dateTime = null;
   if (date && time) {
     dateTime = { date, ...time };
+    // „V pátek v 9" napsané v pátek odpoledne myslí příští pátek
+    if (weekdayIsToday && compareDateTimes(dateTime, now) <= 0) dateTime = { date: plusDays(date, 7), ...time };
   } else if (date) {
     const sameDay = compareDates(date, today) === 0;
     const afterNine = now.h * 60 + now.min >= DEFAULT_TIME.h * 60 + DEFAULT_TIME.min;
@@ -218,9 +222,10 @@ export function nextOccurrence(code, scheduled, completedOn) {
     return day;
   }
   if (code === "MONTHLY") {
-    let day = plusMonths(scheduled, 1);
-    while (compareDates(day, completedOn) <= 0) day = plusMonths(day, 1);
-    return day;
+    // Vždy od původního dne: krok po kroku by z 31. ledna zbyl 28. březen
+    let months = 1;
+    while (compareDates(plusMonths(scheduled, months), completedOn) <= 0) months++;
+    return plusMonths(scheduled, months);
   }
   let m;
   if ((m = /^DAYS:(.+)$/.exec(code))) {
@@ -340,26 +345,32 @@ export function newTask(title, dateTime, now = localNow()) {
  * (jako TasksViewModel.toggleCompletion).
  * @returns {{updated, next: object|null}}
  */
-export function toggleTask(task, now = localNow()) {
+export function toggleTask(task, now = localNow(), all = []) {
   const updated = { ...task, isCompleted: !task.isCompleted, updatedAt: stampAfter(task.updatedAt) };
-  let next = null;
-  if (!task.isCompleted && task.isScheduled && task.recurrence) {
-    const when = parseDateTime(task.dateTime);
-    const nextDate = when && nextOccurrence(task.recurrence, when.date, now.date);
-    if (nextDate) {
-      next = {
-        ...task,
-        id: newTaskId(),
-        dateTime: formatDateTime({ date: nextDate, h: when.h, min: when.min }),
-        isCompleted: false,
-        isMain: false,
-        postponeCount: 0,
-        calendarEventId: null,
-        updatedAt: stampAfter(0)
-      };
-    }
+  const when = task.isScheduled && task.recurrence ? parseDateTime(task.dateTime) : null;
+  const nextDate = when && nextOccurrence(task.recurrence, when.date, now.date);
+  if (!nextDate) return { updated, next: null, removed: null };
+
+  const dateTime = formatDateTime({ date: nextDate, h: when.h, min: when.min });
+  const waiting = all.find((t) => t.id !== task.id && !t.deleted && !t.isCompleted &&
+    t.title === task.title && t.recurrence === task.recurrence && t.dateTime === dateTime) ?? null;
+  if (!updated.isCompleted) {
+    // Vráceno mezi nesplněné: výskyt založený splněním by byl navíc
+    const removed = waiting && { ...waiting, deleted: true, updatedAt: stampAfter(waiting.updatedAt) };
+    return { updated, next: null, removed };
   }
-  return { updated, next };
+  if (waiting) return { updated, next: null, removed: null };
+  const next = {
+    ...task,
+    id: newTaskId(),
+    dateTime,
+    isCompleted: false,
+    isMain: false,
+    postponeCount: 0,
+    calendarEventId: null,
+    updatedAt: stampAfter(0)
+  };
+  return { updated, next, removed: null };
 }
 
 /** Rozdělení do sekcí jako TasksUiState.of. */
